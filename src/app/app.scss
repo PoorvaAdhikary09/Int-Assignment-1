@@ -1,0 +1,208 @@
+// Layout and look of the page shell: header, hero, progress/error cards, footer.
+// Colours and fonts come from the INT. brand variables in src/styles.scss.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+// ---------- Header ----------
+.header {
+  border-bottom: 1px solid var(--int-line);
+  background: #ffffff;
+  position: relative;
+  z-index: 1;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+
+.brand {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--int-navy);
+}
+
+.assignment-tag {
+  margin-left: auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--int-mist);
+  color: var(--int-blue);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+// ---------- Main + watermark ----------
+.main {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+// The big pale circle with "INT." from the assignment PDF.
+.watermark {
+  position: absolute;
+  top: -120px;
+  right: -160px;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: var(--int-mist);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-brand);
+  font-weight: 800;
+  font-size: 240px;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  pointer-events: none;
+  user-select: none;
+}
+
+.container {
+  position: relative; // sits above the watermark
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 72px 24px 64px;
+}
+
+// ---------- Hero ----------
+.hero {
+  margin-bottom: 32px;
+
+  .context {
+    margin: 0 0 12px;
+    font-weight: 500;
+    color: var(--int-blue);
+  }
+
+  h1 {
+    margin: 0 0 16px;
+    font-family: var(--font-brand);
+    font-weight: 700;
+    font-size: clamp(34px, 6vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--int-navy);
+  }
+
+  .lede {
+    max-width: 56ch;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--int-slate);
+  }
+}
+
+.result {
+  margin-top: 32px;
+}
+
+// ---------- Loading + error ----------
+.status-card {
+  overflow: hidden;
+  border-color: var(--int-line);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    color: var(--int-slate);
+    opacity: 0.6;
+  }
+
+  li.active,
+  li.done {
+    opacity: 1;
+    color: var(--int-navy);
+  }
+
+  li.active mat-icon {
+    color: var(--int-blue);
+    animation: spin 1s linear infinite;
+  }
+
+  li.done mat-icon {
+    color: #1e8e3e;
+  }
+}
+
+.error-card {
+  border-color: var(--mat-sys-error);
+}
+
+.error-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px !important;
+  font-size: 16px;
+  color: var(--mat-sys-error);
+}
+
+// ---------- Footer ----------
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 24px 28px;
+  font-size: 13px;
+  color: var(--int-slate);
+}
+
+.footer-company {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  color: var(--int-navy);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ---------- Small screens ----------
+@media (max-width: 599px) {
+  .assignment-tag {
+    display: none;
+  }
+
+  .watermark {
+    top: -60px;
+    right: -140px;
+    width: 360px;
+    height: 360px;
+    font-size: 120px;
+  }
+
+  .container {
+    padding: 40px 16px 48px;
+  }
+
+  .hero .lede {
+    font-size: 16px;
+  }
+}

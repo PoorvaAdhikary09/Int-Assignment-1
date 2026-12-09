@@ -1,0 +1,41 @@
+<!--
+  Hidden until there is at least one saved summary.
+  Each row: a button to reopen it (title, site, date) and a remove button.
+-->
+@if (history.entries().length) {
+  <section class="history" aria-labelledby="history-heading">
+    <div class="history-header">
+      <h2 id="history-heading">Recent summaries</h2>
+      <span class="count">{{ history.entries().length }}</span>
+      <button mat-button class="clear" (click)="clearAll()">
+        <mat-icon>delete_sweep</mat-icon>
+        Clear all
+      </button>
+    </div>
+
+    <ul class="items">
+      @for (entry of history.entries(); track entry.url) {
+        <li class="item" [class.active]="entry.url === activeUrl()">
+          <button type="button" class="open" (click)="opened.emit(entry)">
+            <span class="item-title">{{ entry.summary.title }}</span>
+            <span class="item-meta">
+              {{ hostname(entry.url) }}
+              <span class="sep" aria-hidden="true">/</span>
+              {{ entry.createdAt | date: 'd MMM, h:mm a' }}
+            </span>
+          </button>
+          <button
+            mat-icon-button
+            class="remove"
+            matTooltip="Remove from history"
+            [attr.aria-label]="'Remove ' + entry.summary.title + ' from history'"
+            (click)="history.remove(entry.url)"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </li>
+      }
+    </ul>
+    <p class="note">Saved in this browser only.</p>
+  </section>
+}

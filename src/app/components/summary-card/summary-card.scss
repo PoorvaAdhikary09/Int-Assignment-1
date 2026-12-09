@@ -1,0 +1,135 @@
+// The summary is styled as an INT. letterhead page being typed out.
+.sheet {
+  overflow: hidden;
+  border-color: var(--int-line);
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 24px 48px -28px rgba(14, 42, 92, 0.35);
+}
+
+.letterhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px 14px;
+}
+
+.int-logo.small {
+  font-size: 11px;
+}
+
+.doc-label {
+  font-family: var(--font-brand);
+  font-weight: 600;
+  color: var(--int-navy);
+}
+
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--int-blue);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.body {
+  padding: 28px 28px 8px;
+}
+
+.title {
+  margin: 0 0 16px;
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: clamp(22px, 3.2vw, 28px);
+  line-height: 1.25;
+  color: var(--int-navy);
+  overflow-wrap: anywhere;
+}
+
+.summary-text {
+  max-width: 65ch;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #23324a;
+}
+
+.section-title {
+  margin: 28px 0 12px;
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--int-blue);
+}
+
+.key-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+
+  li {
+    position: relative;
+    padding-left: 22px;
+    max-width: 65ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #23324a;
+
+    // Small INT-blue square bullet.
+    &::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 0.62em;
+      width: 7px;
+      height: 7px;
+      background: var(--int-blue);
+    }
+  }
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--int-blue);
+  animation: blink 0.9s steps(1) infinite;
+}
+
+.actions {
+  justify-content: flex-end;
+  padding: 8px 16px 16px;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .letterhead {
+    padding: 14px 18px 12px;
+  }
+
+  .body {
+    padding: 22px 18px 4px;
+  }
+
+  .summary-text {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,68 @@
+<!--
+  Letterhead (logo, label, source site), then the title, summary and key points.
+  Each piece shows only the part typed so far (visible()), with a blinking cursor
+  on the one being typed. Actions: "Show all" while typing, then Copy / Open page.
+-->
+<mat-card appearance="outlined" class="sheet" [attr.aria-busy]="!done()">
+  <div class="letterhead">
+    <span class="int-logo small" aria-hidden="true">INT.</span>
+    <span class="doc-label">AI summary</span>
+    <a class="source" [href]="sourceUrl()" target="_blank" rel="noopener noreferrer">
+      <mat-icon inline>public</mat-icon>
+      {{ hostname() }}
+    </a>
+  </div>
+  <div class="int-rule"></div>
+
+  <div class="body">
+    <h2 class="title">
+      {{ visible()[0] }}
+      @if (!done() && cursorAt() === 0) {
+        <span class="cursor"></span>
+      }
+    </h2>
+
+    <p class="summary-text">
+      {{ visible()[1] }}
+      @if (!done() && cursorAt() === 1) {
+        <span class="cursor"></span>
+      }
+    </p>
+
+    @if (visible()[2]) {
+      <h3 class="section-title">Key points</h3>
+      <ul class="key-points">
+        @for (point of visible().slice(2); track $index) {
+          @if (point) {
+            <li>
+              <span>
+                {{ point }}
+                @if (!done() && cursorAt() === $index + 2) {
+                  <span class="cursor"></span>
+                }
+              </span>
+            </li>
+          }
+        }
+      </ul>
+    }
+  </div>
+
+  <mat-card-actions class="actions">
+    @if (!done()) {
+      <button mat-button (click)="showAll()">
+        <mat-icon>fast_forward</mat-icon>
+        Show all
+      </button>
+    } @else {
+      <button mat-button (click)="copy()" matTooltip="Copy the summary as plain text">
+        <mat-icon>content_copy</mat-icon>
+        Copy
+      </button>
+      <a mat-button [href]="sourceUrl()" target="_blank" rel="noopener noreferrer">
+        <mat-icon>open_in_new</mat-icon>
+        Open page
+      </a>
+    }
+  </mat-card-actions>
+</mat-card>

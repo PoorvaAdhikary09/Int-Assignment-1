@@ -1,0 +1,73 @@
+<!--
+  Page layout: header, hero text, URL form, result area, history list, footer.
+  The result area switches on `status()`: progress steps while loading,
+  an error card with "Try again", or the summary card when done.
+  aria-live="polite" makes screen readers announce the result when it appears.
+-->
+<header class="header">
+  <div class="header-inner">
+    <span class="int-logo" aria-hidden="true">INT.</span>
+    <span class="brand">Website Summariser</span>
+    <span class="assignment-tag">Assignment 1 for Indus Net Technologies</span>
+  </div>
+</header>
+
+<main class="main">
+  <div class="watermark" aria-hidden="true">INT.</div>
+
+  <div class="container">
+    <section class="hero">
+      <p class="context">Angular + AI assignment, submitted to Indus Net Technologies</p>
+      <h1>Paste a link. Get the gist.</h1>
+      <p class="lede">
+        The app reads any public web page, sends its text to an AI model and writes you a short summary with
+        the key points.
+      </p>
+    </section>
+
+    <app-url-form [loading]="loading()" (submitted)="summarise($event)" />
+
+    <section class="result" aria-live="polite">
+      @if (loading()) {
+        <mat-card appearance="outlined" class="status-card">
+          <mat-progress-bar mode="indeterminate" />
+          <ol class="steps">
+            <li [class.active]="status() === 'fetching'" [class.done]="status() === 'summarising'">
+              <mat-icon>{{ status() === 'summarising' ? 'check_circle' : 'progress_activity' }}</mat-icon>
+              Reading the page
+            </li>
+            <li [class.active]="status() === 'summarising'">
+              <mat-icon>{{ status() === 'summarising' ? 'progress_activity' : 'radio_button_unchecked' }}</mat-icon>
+              Writing the summary
+            </li>
+          </ol>
+        </mat-card>
+      } @else if (status() === 'error') {
+        <mat-card appearance="outlined" class="status-card error-card">
+          <mat-card-content class="error-content">
+            <mat-icon>error</mat-icon>
+            <span>{{ error() }}</span>
+          </mat-card-content>
+          <mat-card-actions align="end">
+            <button mat-button (click)="summarise(url())">
+              <mat-icon>refresh</mat-icon>
+              Try again
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      } @else if (summary(); as result) {
+        <app-summary-card [summary]="result" [sourceUrl]="url()" [animate]="animate()" />
+      }
+    </section>
+
+    <app-history-list [activeUrl]="status() === 'done' ? url() : ''" (opened)="openFromHistory($event)" />
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="int-rule"></div>
+  <div class="footer-inner">
+    <span class="footer-company">Built for Indus Net Technologies Ltd.</span>
+    <span>Page text via Jina Reader, summaries by Groq</span>
+  </div>
+</footer>

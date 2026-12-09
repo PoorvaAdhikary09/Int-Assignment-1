@@ -1,0 +1,90 @@
+// Global styles for the whole app.
+// - INT. brand tokens (colours, fonts) as CSS variables, used by every component.
+// - The Angular Material 3 theme, pinned to the INT. blue.
+// - Shared brand pieces: the .int-logo mark and the .int-rule divider.
+// - Accessibility: a visible focus ring and reduced motion for users who ask for it.
+
+@use '@angular/material' as mat;
+
+// INT. brand tokens, taken from the assignment brief.
+:root {
+  --int-blue: #1b4fa0;
+  --int-navy: #0e2a5c;
+  --int-mist: #eef2f8;
+  --int-slate: #5b6b82;
+  --int-line: #d9e1ee;
+  --font-brand: 'Montserrat', sans-serif;
+}
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$blue-palette,
+        tertiary: mat.$azure-palette,
+      ),
+      typography: (
+        plain-family: Roboto,
+        brand-family: Montserrat,
+      ),
+      density: 0,
+    )
+  );
+  // Pin Material's primary colours to the exact INT blue.
+  @include mat.theme-overrides(
+    (
+      primary: #1b4fa0,
+      on-primary: #ffffff,
+      surface: #ffffff,
+      on-surface: #0e2a5c,
+    )
+  );
+}
+
+body {
+  color-scheme: light;
+  background-color: #ffffff;
+  color: var(--int-navy);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}
+
+// INT. logo mark: white "INT." in a blue circle. Size it with font-size.
+.int-logo {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75em;
+  height: 2.75em;
+  border-radius: 50%;
+  background: var(--int-blue);
+  color: #ffffff;
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+
+// Thin blue divider line, used above the footer and under the summary letterhead.
+.int-rule {
+  height: 3px;
+  background: var(--int-blue);
+}
+
+:focus-visible {
+  outline: 2px solid var(--int-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

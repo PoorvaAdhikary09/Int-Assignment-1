@@ -1,0 +1,37 @@
+<!--
+  The URL field with validation messages, the Summarise button,
+  and the "Try one" example links.
+-->
+<form class="url-form" [formGroup]="form" (ngSubmit)="submit()">
+  <mat-form-field appearance="outline" class="url-field" subscriptSizing="dynamic">
+    <mat-label>Website URL</mat-label>
+    <mat-icon matPrefix>link</mat-icon>
+    <input
+      matInput
+      type="url"
+      inputmode="url"
+      autocomplete="url"
+      placeholder="https://example.com/article"
+      [formControl]="url"
+    />
+    @if (url.hasError('required')) {
+      <mat-error>Enter a URL to summarise.</mat-error>
+    } @else if (url.hasError('url')) {
+      <mat-error>Enter a full website address, like example.com/page.</mat-error>
+    }
+  </mat-form-field>
+
+  <button mat-flat-button type="submit" class="submit-btn" [disabled]="loading()">
+    <mat-icon>auto_awesome</mat-icon>
+    {{ loading() ? 'Summarising…' : 'Summarise' }}
+  </button>
+</form>
+
+<div class="examples">
+  <span>Try one:</span>
+  @for (example of examples; track example.url) {
+    <button type="button" class="example" [disabled]="loading()" (click)="tryExample(example.url)">
+      {{ example.label }}
+    </button>
+  }
+</div>

@@ -1,0 +1,68 @@
+// Styles for the URL form: a raised white bar with the field and button side by side,
+// stacking vertically on small screens. Also styles the "Try one" example chips.
+
+.url-form {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border: 1px solid var(--int-line);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px -16px rgba(14, 42, 92, 0.25);
+}
+
+.url-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.submit-btn {
+  height: 56px; // matches the outlined form field height
+  padding-inline: 28px;
+  font-family: var(--font-brand);
+  font-weight: 600;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--int-slate);
+}
+
+.example {
+  padding: 6px 12px;
+  border: 1px solid var(--int-line);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--int-blue);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 150ms, background-color 150ms;
+
+  &:hover:not(:disabled) {
+    border-color: var(--int-blue);
+    background: var(--int-mist);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+// Stack the input and button on small screens.
+@media (max-width: 599px) {
+  .url-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+}
