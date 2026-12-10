@@ -6,6 +6,10 @@ Built as **Assignment 1 for Indus Net Technologies (INT.)**, styled with the INT
 
 Built with **Angular 22** (standalone components, signals, new control flow) and **Angular Material 3**. Works on phones, tablets and desktops.
 
+## Live Demo
+
+🌐 **Try the application:** https://website-summary-int.netlify.app/
+
 ## Features
 
 - URL input with validation (`https://` is added for you if you leave it out)
@@ -99,3 +103,9 @@ Every source file starts with a short comment that says what it does and why.
 - **The API key runs in the browser.** That's fine for a local demo, but anyone using the deployed app could read the key. For production, move the Groq call behind a small backend or serverless function.
 - **Long pages are cut off at 12,000 characters.** Chunking the text and summarising each chunk would cover the whole page.
 - **Jina Reader's free tier is rate-limited.** Pages behind a login can't be read.
+
+## Submission Links
+
+- **Live Application:** https://website-summary-int.netlify.app/
+- **GitHub Repository:** //github.com/PoorvaAdhikary09/Int-Assignment-1
+- **Demo Video:** https://drive.google.com/file/d/1e6VZ-E6QSWvmML1InVn6h4I65JzXz6Bf/view?usp=sharing
