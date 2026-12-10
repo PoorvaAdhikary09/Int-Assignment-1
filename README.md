@@ -107,5 +107,5 @@ Every source file starts with a short comment that says what it does and why.
 ## Submission Links
 
 - **Live Application:** https://website-summary-int.netlify.app/
-- **GitHub Repository:** //github.com/PoorvaAdhikary09/Int-Assignment-1
+- **GitHub Repository:** https://github.com/PoorvaAdhikary09/Int-Assignment-1
 - **Demo Video:** https://drive.google.com/file/d/1e6VZ-E6QSWvmML1InVn6h4I65JzXz6Bf/view?usp=sharing
