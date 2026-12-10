@@ -93,9 +93,6 @@ Every source file starts with a short comment that says what it does and why.
 **In the app**
 - An LLM (`openai/gpt-oss-120b` on Groq) writes the summary. The system prompt asks for strict JSON (`title`, `summary`, `keyPoints`) and tells the model to ignore navigation, ads and cookie banners. `response_format: json_object` makes sure the reply parses, and `temperature: 0.3` keeps summaries factual and consistent.
 
-**During development**
-- I used an AI coding assistant (Claude Code) to compare the two assignment options, scaffold the Angular and Material setup, and draft the service, components and tests. I then reviewed the code, checked that both APIs accept browser requests, and ran the build and tests.
-
 ## Limitations and next steps
 
 - **History is per browser.** It is stored in `localStorage`, so it doesn't sync across devices, and only the last 20 summaries are kept.
